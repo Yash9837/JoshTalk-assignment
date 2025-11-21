@@ -1,0 +1,25 @@
+CREATE TABLE TaskEntity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    taskType TEXT NOT NULL,
+    text TEXT,
+    imagePath TEXT,
+    audioPath TEXT,
+    durationSec INTEGER NOT NULL,
+    timestamp TEXT NOT NULL
+);
+
+selectAll:
+SELECT * FROM TaskEntity ORDER BY timestamp DESC;
+
+selectById:
+SELECT * FROM TaskEntity WHERE id = ?;
+
+insert:
+INSERT INTO TaskEntity(taskType, text, imagePath, audioPath, durationSec, timestamp)
+VALUES (?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM TaskEntity WHERE id = ?;
+
+deleteAll:
+DELETE FROM TaskEntity;
